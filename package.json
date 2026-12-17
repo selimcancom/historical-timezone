@@ -1,0 +1,80 @@
+{
+  "name": "@selimcan/historical-timezone",
+  "version": "1.0.0",
+  "description": "Deterministic IANA historical timezone wall-clock resolver, TZif parser, offset/transition engine, and civil-day interval calculator.",
+  "license": "MIT",
+  "author": {
+    "name": "Selimcan Yazilim Sanayi ve Ticaret Ltd. Sti.",
+    "email": "info@selimcan.com",
+    "url": "https://selimcan.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/selimcancom/historical-timezone.git"
+  },
+  "homepage": "https://github.com/selimcancom/historical-timezone#readme",
+  "bugs": {
+    "url": "https://github.com/selimcancom/historical-timezone/issues",
+    "email": "info@selimcan.com"
+  },
+  "keywords": [
+    "timezone",
+    "iana",
+    "tzdb",
+    "tzif",
+    "dst",
+    "historical-timezone",
+    "wall-clock",
+    "backzone",
+    "schedule",
+    "typescript"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tzdata": {
+      "types": "./dist/tzdata.d.ts",
+      "default": "./dist/tzdata.js"
+    },
+    "./tzdata-regional": {
+      "types": "./dist/tzdata-regional.d.ts",
+      "default": "./dist/tzdata-regional.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings src test",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "oxlint": "1.98.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
